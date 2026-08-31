@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>糖豆公主魔法学院</title>
+<style>
+:root{--ink:#49375b;--purple:#865bc9;--pink:#ff75a7;--gold:#ffc94f;--paper:#fffdfb;--shadow:0 12px 32px rgba(78,48,102,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:#f5edff}body{margin:0;min-height:100vh;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(150deg,#fff2f7,#f1eaff 52%,#e0f8ff);overflow-x:hidden}button,textarea{font:inherit}.sky{position:fixed;inset:0;pointer-events:none;opacity:.72;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ffd0e1 2px,transparent 3px);background-size:72px 72px,107px 107px;background-position:4px 7px,35px 42px}.app{position:relative;width:min(100%,500px);min-height:100vh;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.brand{font-size:20px;font-weight:900;color:#7049ab}.wallet{display:flex;gap:7px}.pill{white-space:nowrap;background:#fff;border:2px solid #f0dcff;border-radius:999px;padding:7px 10px;font-weight:900;box-shadow:0 5px 14px #6b438016}.screen{display:none}.screen.active{display:block}.card{background:#ffffffeb;border:2px solid #fff;border-radius:28px;padding:20px;box-shadow:var(--shadow)}.hero{text-align:center}.eyebrow{display:inline-block;padding:5px 10px;border-radius:99px;background:#f1e8ff;color:#7452ad;font-size:12px;font-weight:900}.hero h1{font-size:31px;line-height:1.18;color:#693f9b;margin:10px 0 5px}.hero p{font-size:14px;line-height:1.65;color:#74627d;margin:7px auto 14px}.avatar-stage{height:245px;position:relative;display:grid;place-items:center;margin:1px 0 8px}.halo{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,#ffe7f1 35% 52%,transparent 53%);animation:pulse 2.8s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.045)}}.avatar{position:relative;width:180px;height:235px;z-index:1}.hair-back{position:absolute;left:43px;top:34px;width:94px;height:122px;border-radius:52px 52px 42px 42px;background:#6b422f}.face{position:absolute;left:57px;top:48px;width:67px;height:78px;border-radius:48%;background:#ffd9bd;z-index:3}.hair-front{position:absolute;left:50px;top:37px;width:81px;height:42px;border-radius:48px 48px 20px 20px;background:#6b422f;z-index:4;clip-path:polygon(0 0,100% 0,100% 65%,70% 47%,52% 83%,34% 47%,0 70%)}.eyes{position:absolute;top:40px;left:15px;width:38px;display:flex;justify-content:space-between}.eyes i{width:7px;height:9px;background:#493557;border-radius:50%}.mouth{position:absolute;left:27px;top:58px;width:14px;height:7px;border-bottom:3px solid #e47c90;border-radius:50%}.neck{position:absolute;left:79px;top:117px;width:22px;height:23px;background:#ffd9bd}.arms{position:absolute;left:31px;top:145px;width:119px;height:16px;background:#ffd9bd;border-radius:20px}.dress{position:absolute;left:43px;top:133px;width:95px;height:96px;background:var(--dress,#ff84ae);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:22px;z-index:2}.dress:after{content:"✦";position:absolute;color:#fff;left:39px;top:35px;font-size:26px}.avatar[data-dress="dress-blue"]{--dress:#65b9e9}.avatar[data-dress="dress-purple"]{--dress:#9b76e8}.avatar[data-dress="dress-gold"]{--dress:#efb83e}.avatar[data-dress="dress-mint"]{--dress:#62cba8}.avatar[data-dress="dress-ruby"]{--dress:#e95f78}.avatar .layer{display:none;position:absolute;z-index:6;font-size:38px;filter:drop-shadow(0 2px 1px #fff)}.avatar .crown{top:3px;left:67px}.avatar .hairpin{top:31px;left:32px;font-size:27px}.avatar .necklace{top:113px;left:75px;font-size:24px}.avatar .cape{display:none;z-index:1;left:29px;top:128px;width:123px;height:104px;background:#9b71e5;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-radius:18px}.avatar .wings{top:120px;left:0;font-size:53px;z-index:0}.avatar .wand{top:132px;right:-3px}.avatar .shoes{bottom:-2px;left:67px;font-size:29px}.primary,.secondary,.nav button,.level,.item,.choice{border:0;cursor:pointer;color:inherit}.primary{width:100%;min-height:52px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#ff75a7,#9468dc);color:#fff;font-size:17px;font-weight:900;box-shadow:0 7px 0 #724eab}.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #724eab}.secondary{min-height:44px;padding:10px 14px;border-radius:15px;background:#fff;border:2px solid #eadcf7;color:#7452aa;font-weight:900}.notice{margin:13px 2px 0;padding:12px;border-radius:16px;background:#fff7d9;border:1px solid #f4d979;color:#775c24;font-size:12px;line-height:1.6;text-align:center;font-weight:700}.section-title{display:flex;align-items:end;justify-content:space-between;margin:19px 4px 10px}.section-title h2{margin:0;font-size:19px}.section-title span{font-size:12px;color:#89768f}.map{display:grid;gap:11px}.level{width:100%;display:grid;grid-template-columns:52px 1fr auto;gap:11px;align-items:center;padding:12px;text-align:left;background:#ffffffed;border:2px solid #fff;border-radius:20px;box-shadow:0 6px 18px #53326913}.level.locked{opacity:.5;filter:grayscale(.8)}.level.done{border-color:#aee8cf}.level-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:var(--bg);font-size:25px}.level h3{margin:0 0 4px;font-size:15px}.level p{margin:0;color:#89778f;font-size:11px;line-height:1.45}.level-mark{font-size:21px}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8;margin-top:15px;padding:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#fffffff0;border-radius:19px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}.nav button{min-height:44px;background:transparent;border-radius:13px;font-size:12px;font-weight:900}.nav button.active{background:#efe5fb;color:#714da7}.game-head{display:flex;align-items:center;justify-content:space-between}.progress{height:11px;background:#eee6f5;border-radius:99px;margin:17px 0 20px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7ca9,#9970e3);transition:.3s}.subject{font-size:13px;font-weight:900;color:#7d5ab5}.question{min-height:100px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:900;line-height:1.55;margin:11px 0}.choices{display:grid;gap:10px}.choice{min-height:54px;padding:13px;border-radius:17px;background:#f8f3fb;border:2px solid #ebdff4;font-size:16px;font-weight:800}.choice.correct{background:#dff8eb;border-color:#63c79c;color:#247c5a}.choice.wrong{background:#ffe0e6;border-color:#ff8399;color:#b63b54}.feedback{min-height:28px;text-align:center;margin:13px 0 0;font-weight:900}.closet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{position:relative;min-height:139px;padding:13px 8px;background:#fff;border:2px solid #fff;border-radius:19px;box-shadow:0 6px 16px #54376512}.item.locked{filter:grayscale(1);opacity:.56}.item.selected{border-color:#a77fe4;background:#f7f1ff}.item .icon{font-size:37px;display:block;margin:2px}.item b{display:block;font-size:13px}.item small{display:block;min-height:32px;margin-top:5px;color:#8d7a95;font-size:10px;line-height:1.35}.tag{display:inline-block;margin-top:5px;padding:4px 7px;border-radius:99px;background:#efe7fa;color:#7553aa;font-size:10px;font-weight:900}.parent h2{margin-top:0}.parent p,.privacy{font-size:13px;line-height:1.7;color:#75647d}.export-code{width:100%;min-height:112px;resize:vertical;border:2px solid #e7d9f4;border-radius:15px;padding:11px;color:#49375b;background:#faf7fd;word-break:break-all}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.status{min-height:24px;text-align:center;font-size:12px;font-weight:900;color:#7652aa}.privacy{margin-top:16px;padding:13px;border-radius:17px;background:#f6f1fb}.modal{display:none;position:fixed;inset:0;z-index:30;padding:20px;place-items:center;background:#38284870}.modal.show{display:grid}.modal-card{width:min(100%,410px);padding:24px;text-align:center;background:#fff;border-radius:28px;box-shadow:0 22px 60px #321d414d}.modal .big{font-size:63px}.modal h2{margin:6px 0}.modal p{line-height:1.65;color:#75637c}.reward-list{font-weight:900;color:#774eae}.hidden{display:none!important}@media(max-width:360px){.brand{font-size:17px}.pill{padding:6px 8px;font-size:12px}.question{font-size:19px}.closet-grid{gap:8px}.item{padding:10px 5px}.nav button{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<main class="app">
+<header class="top"><div class="brand">糖豆公主魔法学院</div><div class="wallet"><span class="pill">⭐ <b id="totalStars">0</b></span><span class="pill">🎀 <b id="collection">1</b>/24</span></div></header>
+<section id="home" class="screen active"><div class="card hero"><span class="eyebrow">三年级 · 离线魔法课堂</span><h1>学习魔法，装扮公主</h1><p>挑战语文、数学和英语。每关随机抽取 5 道题，答对 4 道即可通关。</p><div class="avatar-stage"><div class="halo"></div><div class="avatar" data-avatar></div></div><button class="primary" data-go="levels">开始魔法课程</button></div><div class="notice">重要：本应用不会自动保存。刷新或关闭页面前，请到“家长存档”导出存档码。</div></section>
+<section id="levels" class="screen"><div class="section-title"><h2>十二座魔法城堡</h2><span>严格按顺序开放</span></div><div class="map" id="levelMap"></div><div class="nav"><button class="active" data-go="levels">课程地图</button><button data-go="closet">公主衣橱</button><button data-go="parent">家长存档</button></div></section>
+<section id="quiz" class="screen"><div class="card"><div class="game-head"><button class="secondary" data-go="levels">退出</button><span id="quizCount" class="pill">1 / 5</span></div><div class="progress"><i id="progressBar"></i></div><div class="subject" id="subjectLabel"></div><div class="question" id="questionText"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div></div></section>
+<section id="closet" class="screen"><div class="section-title"><h2>公主魔法衣橱</h2><span id="closetCount">收藏 1/24</span></div><div class="card hero"><div class="avatar-stage"><div class="halo"></div><div class="avatar" data-avatar></div></div><b id="outfitSummary">樱花礼服</b></div><div class="closet-grid" id="closetGrid"></div><div class="nav"><button data-go="levels">课程地图</button><button class="active" data-go="closet">公主衣橱</button><button data-go="parent">家长存档</button></div></section>
+<section id="parent" class="screen"><div class="card parent"><h2>家长存档</h2><div class="notice">请在刷新、关闭页面或离开应用前导出存档。本页绝不使用浏览器持久存储。</div><p>点击“生成存档码”，再复制并妥善保存。恢复时粘贴完整存档码并点击“导入恢复”。</p><textarea id="saveCode" class="export-code" aria-label="存档码" placeholder="存档码会显示在这里"></textarea><div class="actions"><button class="secondary" id="exportBtn">生成存档码</button><button class="secondary" id="copyBtn">复制存档码</button></div><button class="primary" id="importBtn">导入恢复</button><div class="status" id="saveStatus" aria-live="polite"></div><div class="privacy"><b>隐私声明</b><br>本应用完全离线运行，不联网，不含广告，不含应用内购买，不采集、上传或分析任何个人信息。学习进度仅存在当前页面内存中，由家长自行导出与保管。</div></div><div class="nav"><button data-go="levels">课程地图</button><button data-go="closet">公主衣橱</button><button class="active" data-go="parent">家长存档</button></div></section>
+</main>
+<div class="modal" id="resultModal"><div class="modal-card"><div class="big" id="resultIcon">🎁</div><h2 id="resultTitle"></h2><p id="resultText"></p><div class="reward-list" id="rewardList"></div><button class="primary" id="resultClose">返回课程地图</button></div></div>
+<script>
+'use strict';
+const QUESTION_BANKS={
+  '语文':[
+  ["下列词语中，加点字读音正确的是哪一项？（加点字：假期的“假”）",["jiǎ","jià","jiā"],1],
+  ["下列词语中，没有错别字的是哪一项？",["明郎","晴朗","清郎"],1],
+  ["“安静”的近义词是哪一项？",["宁静","热闹","急忙"],0],
+  ["“粗心”的反义词是哪一项？",["马虎","细心","慌张"],1],
+  ["填入句中横线处最恰当的词语是：春风轻轻地____着柳枝。",["吹拂","敲打","搬运"],0],
+  ["下列量词使用正确的是哪一项？",["一只铅笔","一支铅笔","一头铅笔"],1],
+  ["“果实累累”中“累累”的意思是哪一项？",["果实很多","身体很累","一次又一次"],0],
+  ["下列词语搭配恰当的是哪一项？",["灿烂的阳光","灿烂的石头","灿烂的脚步"],0],
+  ["“迫不及待”的意思是哪一项？",["急迫得不能再等待","做事不慌不忙","因为害怕而后退"],0],
+  ["看到同学遇到困难，大家都来帮忙，可以用哪个成语形容？",["袖手旁观","齐心协力","自言自语"],1],
+  ["形容非常安静，连一点声音也没有，可以用哪个成语？",["鸦雀无声","人山人海","七嘴八舌"],0],
+  ["小明每天坚持练字，从不间断。哪个成语最适合形容他？",["半途而废","持之以恒","东张西望"],1],
+  ["下列成语使用恰当的是哪一项？",["运动会上，同学们争先恐后地冲向终点。","图书馆里，大家争先恐后地安静看书。","夜深了，天空争先恐后。"],0],
+  ["“井底之蛙”常用来比喻哪种人？",["见识很少的人","跑得很快的人","乐于助人的人"],0],
+  ["句子“你吃过晚饭了吗”末尾应使用什么标点？",["。","？","！"],1],
+  ["句子“公园里有桃花____梨花____迎春花”横线处应依次填入什么标点？",["、  、","，  。","？  ！"],0],
+  ["“多么美丽的晚霞啊”末尾应使用什么标点？",["！","？","，"],0],
+  ["下列标点使用正确的是哪一项？",["妈妈说：“明天我们去郊游。”","妈妈说，“明天我们去郊游”。","妈妈说：“明天我们去郊游”。"],0],
+  ["“小鸟在枝头唱歌。”缩句后最恰当的是哪一项？",["小鸟唱歌。","枝头唱歌。","小鸟在枝头。"],0],
+  ["把“雨水淋湿了小路”改成“把”字句，正确的是哪一项？",["小路把雨水淋湿了。","雨水把小路淋湿了。","雨水被小路淋湿了。"],1],
+  ["把“小猫捉住了老鼠”改成“被”字句，正确的是哪一项？",["小猫被老鼠捉住了。","老鼠被小猫捉住了。","老鼠把小猫捉住了。"],1],
+  ["下列句子中，没有语病的是哪一项？",["我把教室打扫得干干净净。","我估计他今天一定不会来了。","我们要爱护时间。"],0],
+  ["将“弟弟很高兴”写得更具体，哪一项最恰当？",["弟弟高兴得一蹦三尺高。","弟弟高兴。","弟弟是高兴。"],0],
+  ["“清晨，太阳从东方升起。”中的“清晨”说明了什么？",["人物","时间","地点"],1],
+  ["“弯弯的月亮像一条小船。”使用了什么修辞手法？",["比喻","拟人","反问"],0],
+  ["“花儿在风中点头。”使用了什么修辞手法？",["排比","拟人","设问"],1],
+  ["“教室里静得连一根针掉在地上都能听见。”使用了什么修辞手法？",["夸张","比喻","反问"],0],
+  ["“春天在哪里？春天在盛开的花朵里。”使用了什么修辞手法？",["设问","拟人","夸张"],0],
+  ["下列句子中，使用比喻的是哪一项？",["星星在天空中眨眼睛。","荷叶像一把把绿色的小伞。","小河快乐地向前跑。"],1],
+  ["阅读：小雨过后，天空出现了一道彩虹。小朋友们跑到院子里，仰着头欣赏这座美丽的“七彩桥”。这段话主要写了什么？",["小朋友们在院子里做游戏。","雨后出现彩虹，小朋友们欣赏彩虹。","天空一直在下大雨。"],1],
+  ["阅读：松鼠把秋天收集的松果藏在树洞里。冬天来了，它就不用冒着严寒到处寻找食物了。松鼠为什么把松果藏起来？",["为了冬天有食物吃","为了送给小鸟","为了装饰树洞"],0],
+  ["阅读：早晨，小闹钟响了。亮亮马上起床，整理好床铺，又把书包检查了一遍，然后高高兴兴去上学。亮亮是个怎样的孩子？",["做事有条理的孩子","经常迟到的孩子","不爱整理的孩子"],0],
+  ["阅读：一只蚂蚁发现了面包屑，它没有独自搬运，而是叫来伙伴。大家一起用力，很快把面包屑搬回了洞里。这个故事说明了什么？",["人多只会添乱","团结合作力量大","发现食物要藏起来"],1],
+  ["阅读：爷爷在院子里种了一棵小树。每天，他都给小树浇水。几年后，小树长得枝繁叶茂，为大家撑起一片绿荫。“枝繁叶茂”说明小树怎么样？",["枝叶茂盛","快要枯死","刚刚发芽"],0],
+  ["阅读：今天轮到小红值日。放学后，她认真擦黑板、扫地，还把桌椅摆整齐，最后才离开教室。小红最后离开教室的原因是什么？",["她在等同学一起玩","她认真完成了值日任务","她忘记带书包"],1],
+  ["阅读：小河边有一棵柳树。春天，它抽出嫩绿的新芽；夏天，它撑开茂密的枝叶；秋天，叶子渐渐变黄。这段话是按什么顺序写的？",["时间顺序","地点顺序","事情发展顺序"],0],
+  ["阅读：贝贝想观察豆芽生长。她把绿豆泡在水里，每天记录变化。一周后，她发现绿豆长出了长长的嫩芽。贝贝这样做主要是为了什么？",["学习观察并记录","让绿豆变得更甜","练习画水杯"],0],
+  ["阅读：午后突然下起大雨。王叔叔看见邻居家的窗户没关，赶紧跑过去帮忙关好。王叔叔的做法表现了什么？",["热心帮助邻居","喜欢淋雨","害怕打雷"],0],
+  ["把下面三句话排列成通顺的一段话，正确的是哪一项？①我把种子埋进土里。②几天后，嫩芽钻了出来。③我每天给它浇水。",["①③②","②①③","③②①"],0],
+  ["把下面三句话排列成通顺的一段话，正确的是哪一项？①最后，我们把风筝放上了天空。②星期天，我和爸爸来到草地上。③爸爸先帮我装好风筝。",["①②③","②③①","③①②"],1],
+  ["把下面三句话排列成通顺的一段话，正确的是哪一项？①我们坐在教室里认真听讲。②上课铃响了。③老师走进教室。",["②③①","①②③","③①②"],0],
+  ["把下面三句话排列成通顺的一段话，正确的是哪一项？①小鸟飞到树枝上。②它放开歌喉唱起来。③清晨，太阳升起来了。",["②①③","③①②","①③②"],1],
+  ["把下面三句话排列成通顺的一段话，正确的是哪一项？①我挑选了几本喜欢的书。②我来到图书馆。③我在借阅处办理了借书手续。",["②①③","①③②","③②①"],0],
+  ["我国的国旗是下面哪一项？",["五星红旗","红白相间的旗帜","蓝色星星旗"],0],
+  ["农历八月十五通常是我国哪个传统节日？",["端午节","中秋节","重阳节"],1],
+  ["春节时，人们常用哪种方式表达迎接新年的喜悦？",["贴春联","赛龙舟","赏菊花"],0],
+  ["端午节的传统习俗是哪一项？",["吃粽子、赛龙舟","赏月、吃月饼","贴春联、守岁"],0],
+  ["文房四宝通常指什么？",["笔、墨、纸、砚","琴、棋、书、画","桌、椅、书、灯"],0],
+  ["十二生肖中，排在“虎”后面的是哪一种动物？",["兔","龙","蛇"],0],
+  ["在公共图书馆里，下面哪种做法最恰当？",["大声朗读","安静阅读并爱护图书","在书上随意画画"],1]
+],
+  '数学':[
+  ["326＋458＝？", ["774", "784", "794"], 1],
+  ["700－286＝？", ["414", "424", "514"], 0],
+  ["一台电视机原价865元，降价128元后是多少元？", ["737元", "743元", "993元"], 0],
+  ["409＋276＝？", ["675", "685", "695"], 1],
+  ["903－457＝？", ["446", "456", "546"], 0],
+  ["下面算式的结果最接近600的是哪一个？", ["248＋341", "712－185", "396＋278"], 0],
+  ["某校三年级有348人，四年级有295人，两个年级一共有多少人？", ["633人", "643人", "653人"], 1],
+  ["仓库有800箱牛奶，运走367箱，还剩多少箱？", ["423箱", "433箱", "443箱"], 1],
+  ["24×3＝？", ["62", "72", "82"], 1],
+  ["56×4＝？", ["214", "224", "234"], 1],
+  ["一盒有18支彩笔，5盒共有多少支？", ["80支", "90支", "100支"], 1],
+  ["37×6＝？", ["212", "222", "232"], 1],
+  ["82×3＝？", ["236", "246", "256"], 1],
+  ["要给7个小组各发15本练习册，一共需要多少本？", ["95本", "105本", "115本"], 1],
+  ["下面哪个算式的积最大？", ["29×4", "38×3", "23×5"], 0],
+  ["72÷8＝？", ["8", "9", "10"], 1],
+  ["有45个苹果，平均放进5个篮子，每个篮子放几个？", ["8个", "9个", "10个"], 1],
+  ["96÷3＝？", ["22", "32", "42"], 1],
+  ["84÷4＝？", ["19", "20", "21"], 2],
+  ["50个乒乓球，每6个装一盒，最多能装满几盒？", ["7盒", "8盒", "9盒"], 1],
+  ["38÷5的余数是多少？", ["2", "3", "4"], 1],
+  ["一根绳子长29米，每4米剪成一段，可以剪成7段，还剩多少米？", ["1米", "2米", "3米"], 0],
+  ["一个长方形长8厘米、宽5厘米，它的周长是多少？", ["13厘米", "26厘米", "40厘米"], 1],
+  ["边长为7分米的正方形，周长是多少？", ["14分米", "28分米", "49分米"], 1],
+  ["一个长方形的周长是20厘米，长是6厘米，宽是多少厘米？", ["4厘米", "7厘米", "8厘米"], 0],
+  ["用一根36厘米长的铁丝正好围成一个正方形，这个正方形的边长是多少？", ["8厘米", "9厘米", "10厘米"], 1],
+  ["一个长方形长10米、宽4米。如果长和宽各增加1米，新长方形的周长是多少？", ["28米", "30米", "32米"], 2],
+  ["一袋大米重25（ ），括号里应填什么单位？", ["克", "千克", "吨"], 1],
+  ["3千克＝多少克？", ["300克", "3000克", "30000克"], 1],
+  ["学校操场跑道一圈长400（ ），括号里应填什么单位？", ["毫米", "厘米", "米"], 2],
+  ["2米5分米＝多少分米？", ["7分米", "25分米", "205分米"], 1],
+  ["一节课从8时10分开始，8时50分结束，这节课用了多长时间？", ["30分钟", "40分钟", "50分钟"], 1],
+  ["1小时20分＝多少分钟？", ["70分钟", "80分钟", "120分钟"], 1],
+  ["一辆卡车的载质量大约是4（ ），括号里应填什么单位？", ["克", "千克", "吨"], 2],
+  ["把一个蛋糕平均分成8块，小明吃了3块，他吃了这个蛋糕的几分之几？", ["八分之三", "三分之八", "八分之五"], 0],
+  ["同样大的两个苹果，小红吃了一个苹果的二分之一，小刚吃了另一个苹果的四分之一。谁吃得多？", ["小红", "小刚", "一样多"], 0],
+  ["一张纸平均分成6份，其中5份涂色。涂色部分是这张纸的几分之几？", ["六分之一", "五分之六", "六分之五"], 2],
+  ["下面哪个分数小于二分之一？", ["三分之二", "四分之一", "五分之三"], 1],
+  ["一条彩带用去七分之二，还剩这条彩带的几分之几？", ["七分之五", "七分之二", "五分之七"], 0],
+  ["商店运来6箱饮料，每箱24瓶，卖出35瓶后还剩多少瓶？", ["99瓶", "109瓶", "119瓶"], 1],
+  ["小华买3本同样的笔记本，每本8元，又买了一支6元的笔，一共花了多少元？", ["24元", "30元", "42元"], 1],
+  ["图书角原有156本书，又买来48本，把这些书平均放在6层书架上，每层放多少本？", ["32本", "34本", "36本"], 1],
+  ["一辆客车上原有42人，到站后下去15人，又上来8人，现在车上有多少人？", ["27人", "35人", "49人"], 1],
+  ["果园摘了320千克苹果，上午运走85千克，下午运走96千克，还剩多少千克？", ["129千克", "139千克", "149千克"], 1],
+  ["学校买来5包羽毛球，每包12个，平均分给6个班，每班分到多少个？", ["8个", "10个", "12个"], 1],
+  ["妈妈带100元买了2个书包，每个36元，还剩多少元？", ["18元", "28元", "38元"], 1],
+  ["按规律填数：2，5，8，11，（ ）。", ["12", "13", "14"], 2],
+  ["小明、小红和小军比赛跑步。小明比小红快，小军比小明快。谁最快？", ["小明", "小红", "小军"], 2],
+  ["有红、黄、蓝三盒彩笔。红盒不在最左边，蓝盒在红盒右边。最左边是哪种颜色的彩笔？", ["红色", "黄色", "蓝色"], 1],
+  ["三个小朋友各拿一种水果：苹果、梨、香蕉。小丽拿的不是苹果，小强拿的是香蕉，小丽拿的不是香蕉。小丽拿的是什么？", ["苹果", "梨", "香蕉"], 1]
+],
+  '英语':[
+  ["字母表中，哪个字母排在 B 后面？", ["A", "C", "D"], 1],
+  ["哪个选项是小写字母 g？", ["q", "g", "G"], 1],
+  ["单词 apple 的首字母是什么？", ["a", "e", "p"], 0],
+  ["哪个单词以字母 b 开头？", ["book", "cat", "dog"], 0],
+  ["哪个单词中的字母组合发音与 cat 中的 a 相同？", ["cake", "bag", "name"], 1],
+  ["哪个单词与 dog 末尾字母相同？", ["egg", "pen", "cat"], 0],
+  ["选出单词拼写正确的一项：猫", ["cta", "cat", "cet"], 1],
+  ["选出单词拼写正确的一项：书", ["book", "boak", "boke"], 0],
+  ["天空通常是什么颜色？", ["blue", "green", "black"], 0],
+  ["香蕉通常是什么颜色？", ["red", "yellow", "purple"], 1],
+  ["“绿色”用英语怎么说？", ["green", "brown", "white"], 0],
+  ["数字 8 用英语怎么说？", ["seven", "eight", "nine"], 1],
+  ["How many fingers are there on one hand?", ["four", "five", "six"], 1],
+  ["“十二”用英语怎么说？", ["twenty", "two", "twelve"], 2],
+  ["My father's father is my ____.", ["grandfather", "brother", "uncle"], 0],
+  ["My mother's daughter is my ____ if she is not me.", ["sister", "father", "grandma"], 0],
+  ["在学校里，teacher 是谁？", ["老师", "学生", "医生"], 0],
+  ["We read books in the ____.", ["classroom", "zoo", "kitchen"], 0],
+  ["Which animal says 'Meow'?", ["dog", "cat", "duck"], 1],
+  ["Which animal can fly?", ["bird", "pig", "fish"], 0],
+  ["“大象”用英语怎么说？", ["tiger", "panda", "elephant"], 2],
+  ["Which one is a fruit?", ["apple", "rice", "milk"], 0],
+  ["I am thirsty. I want some ____.", ["water", "bread", "cake"], 0],
+  ["Which food is made from milk?", ["cheese", "rice", "egg"], 0],
+  ["We see with our ____.", ["ears", "eyes", "hands"], 1],
+  ["We hear with our ____.", ["nose", "mouth", "ears"], 2],
+  ["“手”用英语怎么说？", ["head", "hand", "foot"], 1],
+  ["早上见到老师，你可以说：", ["Good morning!", "Good night!", "Goodbye!"], 0],
+  ["别人对你说 'Hello!'，你可以回答：", ["Hello!", "Thank you.", "I'm nine."], 0],
+  ["睡觉前，你可以对家人说：", ["Good afternoon!", "Good night!", "Good morning!"], 1],
+  ["别人帮助了你，你应该说：", ["Sorry.", "Thank you.", "Goodbye."], 1],
+  ["别人对你说 'Thank you.'，你可以回答：", ["You're welcome.", "I'm fine.", "See you."], 0],
+  ["— How are you? — ____", ["I'm fine, thank you.", "I'm ten.", "My name is Tom."], 0],
+  ["— What's your name? — ____", ["I'm nine.", "My name is Lucy.", "I'm fine."], 1],
+  ["— How old are you? — ____", ["I'm eight.", "I'm Amy.", "I'm happy."], 0],
+  ["— What colour is it? — ____", ["It's a pen.", "It's red.", "It's five."], 1],
+  ["— What's this? — ____", ["It's a ruler.", "It's blue.", "I'm a pupil."], 0],
+  ["选择正确的冠词：This is ____ apple.", ["a", "an", "the two"], 1],
+  ["选择正确的冠词：I have ____ dog.", ["an", "a", "two"], 1],
+  ["选择正确的冠词：It is ____ orange.", ["a", "an", "am"], 1],
+  ["指着手边的一支铅笔说“这是一支铅笔”：____ is a pencil.", ["This", "That", "These"], 0],
+  ["指着远处的一棵树说“那是一棵树”：____ is a tree.", ["This", "That", "They"], 1],
+  ["____ is my book here in my hand.", ["This", "That", "Those"], 0],
+  ["He ____ football after school.", ["play", "plays", "playing"], 1],
+  ["She ____ a red bag.", ["have", "has", "having"], 1],
+  ["Tom ____ milk every morning.", ["drink", "drinks", "drinking"], 1],
+  ["My dog ____ fast.", ["run", "runs", "running"], 1],
+  ["选择正确的句子：我是一名学生。", ["I am a pupil.", "I is a pupil.", "I are a pupil."], 0],
+  ["选择正确的句子：这是我的妈妈。", ["This my mother.", "This is my mother.", "Is this my mother."], 1],
+  ["补全句子：I ____ two pencils.", ["have", "has", "am"], 0]
+]
+};
+const LEVELS=[
+ {name:'花语阅读园',subject:'语文',icon:'🌸',bg:'#ffe2ed'}, {name:'数字水晶宫',subject:'数学',icon:'🔢',bg:'#e2f1ff'}, {name:'English Forest',subject:'英语',icon:'🌳',bg:'#e2f8e9'},
+ {name:'词句云朵城',subject:'语文',icon:'☁️',bg:'#eee6ff'}, {name:'应用题钟楼',subject:'数学',icon:'🕰️',bg:'#fff0cf'}, {name:'Word Star Bay',subject:'英语',icon:'⭐',bg:'#e4f8f5'},
+ {name:'阅读月光塔',subject:'语文',icon:'🌙',bg:'#f2e7ff'}, {name:'几何宝石岛',subject:'数学',icon:'💎',bg:'#e2f5ff'}, {name:'English Tea Party',subject:'英语',icon:'🫖',bg:'#ffe8dc'},
+ {name:'国学彩虹桥',subject:'语文',icon:'🌈',bg:'#ffe5f1'}, {name:'智慧算术堡',subject:'数学',icon:'🏰',bg:'#e8eeff'}, {name:'Royal English Hall',subject:'英语',icon:'👑',bg:'#fff0ce'}
+];
+const OUTFITS=[
+ {id:'dress-pink',name:'樱花礼服',icon:'🌸',category:'礼服',level:0},
+ {id:'crown-star',name:'星光皇冠',icon:'👑',category:'皇冠',level:1},{id:'hairpin-pearl',name:'珍珠发饰',icon:'🌼',category:'发饰',level:1},
+ {id:'dress-blue',name:'蓝莓礼服',icon:'💙',category:'礼服',level:2},{id:'necklace-moon',name:'月光项链',icon:'📿',category:'项链',level:2},
+ {id:'cape-violet',name:'紫晶披风',icon:'🟣',category:'披风',level:3},{id:'wand-star',name:'星愿手杖',icon:'🪄',category:'手杖',level:3},
+ {id:'dress-purple',name:'紫罗兰礼服',icon:'💜',category:'礼服',level:4},{id:'wings-butterfly',name:'蝶梦翅膀',icon:'🦋',category:'翅膀',level:4},
+ {id:'crown-rose',name:'玫瑰皇冠',icon:'🌹',category:'皇冠',level:5},{id:'shoes-crystal',name:'水晶舞鞋',icon:'👠',category:'鞋子',level:5},
+ {id:'dress-gold',name:'晨曦礼服',icon:'💛',category:'礼服',level:6},{id:'hairpin-bow',name:'甜心蝴蝶结',icon:'🎀',category:'发饰',level:6},
+ {id:'cape-moon',name:'月夜披风',icon:'🌙',category:'披风',level:7},{id:'necklace-heart',name:'爱心项链',icon:'💖',category:'项链',level:7},
+ {id:'dress-mint',name:'薄荷礼服',icon:'💚',category:'礼服',level:8},{id:'wand-flower',name:'花仙手杖',icon:'🌷',category:'手杖',level:8},
+ {id:'wings-angel',name:'云朵翅膀',icon:'🪽',category:'翅膀',level:9},{id:'shoes-rainbow',name:'彩虹舞鞋',icon:'🌈',category:'鞋子',level:9},
+ {id:'dress-ruby',name:'红宝石礼服',icon:'❤️',category:'礼服',level:10},{id:'crown-sun',name:'太阳皇冠',icon:'☀️',category:'皇冠',level:10},
+ {id:'cape-royal',name:'皇家披风',icon:'🧣',category:'披风',level:11},{id:'necklace-star',name:'星河项链',icon:'✨',category:'项链',level:11},
+ {id:'wand-royal',name:'皇家魔法杖',icon:'🏵️',category:'手杖',level:12}
+];
+const PREFIX='PMA1:';
+const DRESS_IDS=new Set(OUTFITS.filter(x=>x.category==='礼服').map(x=>x.id));
+let state={completed:Array(12).fill(false),stars:Array(12).fill(0),equipped:['dress-pink'],unlocked:['dress-pink']};
+let play={level:0,index:0,correct:0,questions:[],busy:false};
+const byId=id=>document.getElementById(id);
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeAvatar(node){node.replaceChildren();const parts=[['div','cape'],['span','layer wings'],['div','hair-back'],['div','face'],['div','hair-front'],['div','neck'],['div','arms'],['div','dress'],['span','layer crown'],['span','layer hairpin'],['span','layer necklace'],['span','layer wand'],['span','layer shoes']];parts.forEach(([tag,cls])=>{const p=el(tag,cls);if(cls==='face'){const eyes=el('div','eyes');eyes.append(el('i'),el('i'));p.append(eyes,el('div','mouth'))}node.appendChild(p)});applyAvatar(node)}
+function applyAvatar(node){const selected=state.equipped.map(id=>OUTFITS.find(x=>x.id===id)).filter(Boolean);const dress=selected.find(x=>x.category==='礼服')||OUTFITS[0];node.dataset.dress=dress.id;const set=(selector,item,display='block')=>{const n=node.querySelector(selector);n.style.display=item?display:'none';if(item&&n.tagName==='SPAN')n.textContent=item.icon};set('.crown',selected.find(x=>x.category==='皇冠'));set('.hairpin',selected.find(x=>x.category==='发饰'));set('.necklace',selected.find(x=>x.category==='项链'));set('.cape',selected.find(x=>x.category==='披风'));set('.wings',selected.find(x=>x.category==='翅膀'));set('.wand',selected.find(x=>x.category==='手杖'));set('.shoes',selected.find(x=>x.category==='鞋子'))}
+function applyAllAvatars(){document.querySelectorAll('[data-avatar]').forEach(applyAvatar)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='levels')renderLevels();if(id==='closet')renderCloset();updateHeader();window.scrollTo(0,0)}
+function renderLevels(){const map=byId('levelMap');map.replaceChildren();LEVELS.forEach((level,i)=>{const open=i===0||state.completed[i-1];const done=state.completed[i];const button=el('button','level'+(!open?' locked':'')+(done?' done':''));button.disabled=!open;button.style.setProperty('--bg',level.bg);const icon=el('span','level-icon',level.icon);const middle=el('span');middle.append(el('h3','',`${i+1}. ${level.name}`));const rewards=OUTFITS.filter(x=>x.level===i+1).map(x=>x.name).join('、');middle.append(el('p','',`${level.subject} · 5题 · 首通奖励：${rewards}`));const mark=el('span','level-mark',done?`⭐${state.stars[i]}`:open?'▶':'🔒');button.append(icon,middle,mark);if(open)button.addEventListener('click',()=>startLevel(i));map.appendChild(button)})}
+function startLevel(i){const source=QUESTION_BANKS[LEVELS[i].subject];play={level:i,index:0,correct:0,busy:false,questions:shuffle(source).slice(0,5).map(q=>({text:q[0],options:shuffle(q[1].map((text,index)=>({text,correct:index===q[2]})))}))};showScreen('quiz');renderQuestion()}
+function renderQuestion(){const q=play.questions[play.index],level=LEVELS[play.level];byId('quizCount').textContent=`${play.index+1} / 5`;byId('progressBar').style.width=`${play.index/5*100}%`;byId('subjectLabel').textContent=`${level.icon} ${level.subject}挑战 · ${level.name}`;byId('questionText').textContent=q.text;byId('feedback').textContent='';const box=byId('choices');box.replaceChildren();q.options.forEach(option=>{const b=el('button','choice',option.text);b.addEventListener('click',()=>answer(option,b));box.appendChild(b)})}
+function answer(option,button){if(play.busy)return;play.busy=true;const buttons=[...byId('choices').children];if(option.correct){play.correct++;button.classList.add('correct');byId('feedback').textContent='答对啦！魔法星光亮起来了！'}else{button.classList.add('wrong');const correctIndex=play.questions[play.index].options.findIndex(x=>x.correct);buttons[correctIndex].classList.add('correct');byId('feedback').textContent='没关系，绿色的是正确答案。'}buttons.forEach(b=>b.disabled=true);setTimeout(()=>{play.index++;play.busy=false;if(play.index<5)renderQuestion();else finishLevel()},900)}
+function expectedUnlocked(completed){const ids=['dress-pink'];completed.forEach((done,i)=>{if(done)OUTFITS.filter(x=>x.level===i+1).forEach(x=>ids.push(x.id))});return ids}
+function finishLevel(){const passed=play.correct>=4;const first=passed&&!state.completed[play.level];if(passed){state.completed[play.level]=true;state.stars[play.level]=Math.max(state.stars[play.level],play.correct);state.unlocked=expectedUnlocked(state.completed)}else if(!state.completed[play.level]){state.stars[play.level]=0}const rewards=first?OUTFITS.filter(x=>x.level===play.level+1):[];byId('progressBar').style.width='100%';byId('resultIcon').textContent=passed?'🎁':'💪';byId('resultTitle').textContent=passed?(play.correct===5?'满星通关！':'闯关成功！'):'再试一次吧！';byId('resultText').textContent=`本次答对 ${play.correct}/5 题。${passed?'已经达到 4 题通关要求。爸爸爱你呦~':'答对至少 4 题才能通关。'}`;byId('rewardList').textContent=first?`首次通关奖励：${rewards.map(x=>`${x.icon}${x.name}`).join('、')}`:passed?'本关已通关，本次是快乐复习。':'重新进入本关会抽取一组新题。';byId('resultModal').classList.add('show');updateHeader()}
+function renderCloset(){const grid=byId('closetGrid');grid.replaceChildren();OUTFITS.forEach(item=>{const unlocked=state.unlocked.includes(item.id),selected=state.equipped.includes(item.id);const b=el('button','item'+(!unlocked?' locked':'')+(selected?' selected':''));b.disabled=!unlocked;b.append(el('span','icon',unlocked?item.icon:'🔒'),el('b','',item.name),el('small','',unlocked?(selected?'正在穿戴':'点击穿戴，同类会自动替换'):`完成第 ${item.level} 关首次解锁`),el('span','tag',item.category));if(unlocked)b.addEventListener('click',()=>equip(item));grid.appendChild(b)});byId('closetCount').textContent=`收藏 ${state.unlocked.length}/24`;byId('outfitSummary').textContent=state.equipped.map(id=>OUTFITS.find(x=>x.id===id)?.name).filter(Boolean).join(' + ');applyAllAvatars()}
+function equip(item){const same=state.equipped.filter(id=>OUTFITS.find(x=>x.id===id)?.category===item.category);if(state.equipped.includes(item.id)&&item.category!=='礼服'){state.equipped=state.equipped.filter(id=>id!==item.id)}else{state.equipped=state.equipped.filter(id=>!same.includes(id));state.equipped.push(item.id)}if(!state.equipped.some(id=>DRESS_IDS.has(id)))state.equipped.unshift('dress-pink');renderCloset();updateHeader()}
+function updateHeader(){byId('totalStars').textContent=state.stars.reduce((a,b)=>a+b,0);byId('collection').textContent=state.unlocked.length;applyAllAvatars()}
+function toBase64Utf8(text){const bytes=new TextEncoder().encode(text);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
+function fromBase64Utf8(encoded){if(!/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)||encoded.length%4!==0)throw new Error('Base64 格式不正确');const binary=atob(encoded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+function exportSave(){const data={version:1,completed:state.completed.slice(),stars:state.stars.slice(),equipped:state.equipped.slice(),unlocked:state.unlocked.slice()};byId('saveCode').value=PREFIX+toBase64Utf8(JSON.stringify(data));setStatus('存档码已生成，请复制并妥善保存。',true)}
+function exactKeys(obj,keys){const actual=Object.keys(obj).sort();return actual.length===keys.length&&actual.every((k,i)=>k===keys.slice().sort()[i])}
+function arraysEqual(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
+function validateSave(data){if(!data||typeof data!=='object'||Array.isArray(data)||!exactKeys(data,['version','completed','stars','equipped','unlocked']))throw new Error('存档字段不完整或包含未知字段');if(data.version!==1)throw new Error('不支持的存档版本');if(!Array.isArray(data.completed)||data.completed.length!==12||!data.completed.every(x=>typeof x==='boolean'))throw new Error('completed 必须是 12 项布尔数组');if(!Array.isArray(data.stars)||data.stars.length!==12||!data.stars.every(x=>Number.isInteger(x)&&x>=0&&x<=5))throw new Error('stars 必须是 12 项 0—5 整数数组');let gap=false;data.completed.forEach((done,i)=>{if(gap&&done)throw new Error('关卡完成顺序不合法');if(!done)gap=true;if(done!== (data.stars[i]>=4))throw new Error(`第 ${i+1} 关通关状态与星数不一致`)});const allIds=new Set(OUTFITS.map(x=>x.id));for(const key of ['equipped','unlocked']){if(!Array.isArray(data[key])||!data[key].every(x=>typeof x==='string'&&allIds.has(x))||new Set(data[key]).size!==data[key].length)throw new Error(`${key} 含无效或重复装扮`)}const expected=expectedUnlocked(data.completed);if(!arraysEqual([...data.unlocked].sort(),expected.slice().sort()))throw new Error('解锁集合与通关进度不一致');if(!data.equipped.length||!data.equipped.every(x=>data.unlocked.includes(x)))throw new Error('装备必须全部已解锁');const cats=data.equipped.map(id=>OUTFITS.find(x=>x.id===id).category);if(new Set(cats).size!==cats.length)throw new Error('同一类别只能装备一件');if(!data.equipped.some(id=>DRESS_IDS.has(id)))throw new Error('必须装备一件礼服');return data}
+function importSave(){try{const raw=byId('saveCode').value.trim();if(!raw.startsWith(PREFIX))throw new Error(`存档必须以 ${PREFIX} 开头`);const parsed=JSON.parse(fromBase64Utf8(raw.slice(PREFIX.length)));const data=validateSave(parsed);state={completed:data.completed.slice(),stars:data.stars.slice(),equipped:data.equipped.slice(),unlocked:data.unlocked.slice()};updateHeader();renderLevels();setStatus('导入成功，学习进度已恢复。',true)}catch(err){setStatus(`导入失败：${err.message}`,false)}}
+async function copySave(){if(!byId('saveCode').value.trim())exportSave();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(byId('saveCode').value)}else{byId('saveCode').select();if(!document.execCommand('copy'))throw new Error('复制命令不可用')}setStatus('已复制存档码。',true)}catch(_){setStatus('自动复制失败，请长按存档码手动复制。',false)}}
+function setStatus(text,ok){byId('saveStatus').textContent=text;byId('saveStatus').style.color=ok?'#287d5c':'#b43d54'}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.go)));
+byId('resultClose').addEventListener('click',()=>{byId('resultModal').classList.remove('show');showScreen('levels')});
+byId('exportBtn').addEventListener('click',exportSave);byId('copyBtn').addEventListener('click',copySave);byId('importBtn').addEventListener('click',importSave);
+document.querySelectorAll('[data-avatar]').forEach(makeAvatar);renderLevels();updateHeader();
+</script>
+</body>
+</html>
